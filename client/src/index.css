@@ -1,0 +1,50 @@
+﻿@import "tailwindcss";
+@plugin "daisyui";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    body {
+        color: var(--color-text);
+        background: var(--gradient-page);
+    }
+
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    label,
+    p,
+    span,
+    div,
+    li,
+    th,
+    td {
+        color: inherit;
+    }
+}
+
+.animated-profile-border {
+    --profile-button-bg: var(--color-surface);
+    border: 2px solid transparent;
+    background:
+        linear-gradient(var(--profile-button-bg), var(--profile-button-bg)) padding-box,
+        conic-gradient(from var(--profile-border-angle), #037142, #47ad59, #0b8a4a, #46ac58, #037142) border-box;
+    animation: profile-border-spin 4s linear infinite;
+}
+
+.animated-profile-border:hover {
+    --profile-button-bg: var(--color-primary-soft);
+}
+
+@property --profile-border-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes profile-border-spin {
+    to {
+        --profile-border-angle: 360deg;
+    }
+}
