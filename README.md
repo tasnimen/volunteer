@@ -9,8 +9,7 @@ Volunteer Link is a polished volunteer management platform where users can publi
 - Manage personal posts and volunteer requests from a dashboard
 - Secure authentication with Firebase and JWT-backed protected API routes
 
-## Live Site
-- Server: https://volunteer-link-server.vercel.app/
+
 
 ## Tech Stack
 - React + Vite

@@ -2,11 +2,12 @@ import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../provider/AuthContext";
 import useAxiosSecure from '../hooks/useAxiosSecure';
 import toast from 'react-hot-toast';
+import ConfirmDialog from '../components/ConfirmDialog';
 
 const MyRequest = () => {
     const { user } = useContext(AuthContext);
     const [tasks, setTasks] = useState([]);
-    console.log(tasks);
+    const [requestToCancel, setRequestToCancel] = useState(null);
 
     const axiosSecure = useAxiosSecure();
 
@@ -23,15 +24,17 @@ const MyRequest = () => {
         fetchData();
     }, [user, axiosSecure]);
 
-    const handleCancel = async (id) => {
-        if (!window.confirm('Are you sure you want to cancel this volunteer request?')) return;
+    const handleCancel = async () => {
+        if (!requestToCancel) return;
         try {
-            await axiosSecure.delete(`/cancel-request/${id}`);
+            await axiosSecure.delete(`/cancel-request/${requestToCancel}`);
             toast.success('Request cancelled successfully.');
-            setTasks((prev) => prev.filter((task) => task._id !== id));
+            setTasks((prev) => prev.filter((task) => task._id !== requestToCancel));
         } catch (error) {
             console.error('Cancel request failed:', error);
             toast.error('Unable to cancel the request.');
+        } finally {
+            setRequestToCancel(null);
         }
     };
 
@@ -120,7 +123,7 @@ const MyRequest = () => {
                                                     </td>
                                                     <td className='px-4 py-4 text-sm whitespace-nowrap'>
                                                         <button
-                                                            onClick={() => handleCancel(task._id)}
+                                                            onClick={() => setRequestToCancel(task._id)}
                                                             className='text-slate-500 transition-colors duration-200 hover:text-red-500 focus:outline-none'
                                                         >
                                                             Cancel
@@ -136,6 +139,14 @@ const MyRequest = () => {
                     </div>
                 </div>
             )}
+            <ConfirmDialog
+                open={Boolean(requestToCancel)}
+                title='Cancel this volunteer request?'
+                message='Your request will be removed and the available volunteer spot will be restored.'
+                confirmLabel='Cancel request'
+                onCancel={() => setRequestToCancel(null)}
+                onConfirm={handleCancel}
+            />
         </section>
     );
 };

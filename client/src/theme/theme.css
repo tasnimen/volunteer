@@ -1,24 +1,24 @@
 :root,
 :root[data-theme='light'] {
     color-scheme: light;
-    --color-bg: #f8fafc;
-    --color-bg-soft: #f1f5f9;
+    --color-bg: #f7faf7;
+    --color-bg-soft: #edf5ef;
     --color-surface: #ffffff;
-    --color-surface-muted: #f8fafc;
+    --color-surface-muted: #f5f9f6;
     --color-surface-elevated: rgba(255, 255, 255, 0.92);
     --color-text: #0f172a;
     --color-text-muted: #475569;
     --color-text-soft: #64748b;
     --color-border: #e2e8f0;
     --color-border-strong: #cbd5e1;
-    --color-primary: #047857;
-    --color-primary-hover: #065f46;
-    --color-primary-soft: #d1fae5;
+    --color-primary: #008c4a;
+    --color-primary-hover: #00733d;
+    --color-primary-soft: #dcf3e5;
     --color-focus: rgba(16, 185, 129, 0.28);
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 14px 35px rgba(15, 23, 42, 0.1);
-    --shadow-lg: 0 24px 70px rgba(15, 23, 42, 0.14);
-    --gradient-page: linear-gradient(135deg, #f8fafc 0%, #eefcf6 48%, #eff6ff 100%);
+    --shadow-sm: 0 2px 10px rgba(22, 54, 37, 0.06);
+    --shadow-md: 0 14px 32px rgba(22, 54, 37, 0.1);
+    --shadow-lg: 0 24px 60px rgba(22, 54, 37, 0.14);
+    --gradient-page: linear-gradient(180deg, #fbfdfb 0%, #f3f8f4 100%);
 }
 
 :root[data-theme='dark'] {
@@ -108,6 +108,19 @@ a:focus-visible {
     border-color: var(--color-border);
     color: var(--color-text);
     box-shadow: var(--shadow-sm);
+}
+
+.reference-card {
+    border: 1px solid #e2ebe4;
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    box-shadow: 0 4px 16px rgba(22, 54, 37, 0.06);
+}
+
+.reference-input {
+    border-radius: 0.5rem;
+    border: 1px solid #dce8df;
+    background: #ffffff;
 }
 
 .theme-surface-muted {

@@ -24,7 +24,7 @@ const router = createBrowserRouter([
                 index: true,
                 element: <Home />,
                 loader: async () => {
-                    const response = await fetch(buildApiUrl('/volunteer-posts'));
+                    const response = await fetch(buildApiUrl('/volunteer-posts?upcoming=true&limit=6'));
                     return response.json();
                 },
             },

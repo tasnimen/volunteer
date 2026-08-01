@@ -3,10 +3,12 @@ import { AuthContext } from "../provider/AuthContext";
 import useAxiosSecure from '../hooks/useAxiosSecure';
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
+import ConfirmDialog from '../components/ConfirmDialog';
 
 const MyPostedTask = () => {
     const { user } = useContext(AuthContext);
     const [tasks, setTasks] = useState([]);
+    const [taskToDelete, setTaskToDelete] = useState(null);
 
     const axiosSecure = useAxiosSecure();
 
@@ -20,16 +22,18 @@ const MyPostedTask = () => {
     }, [user, axiosSecure]);
 
 
-    const handleDelete = async (id) => {
-        if (!window.confirm('Are you sure you want to delete this task?')) return;
+    const handleDelete = async () => {
+        if (!taskToDelete) return;
         try {
-            await axiosSecure.delete(`/delete-task/${id}`);
+            await axiosSecure.delete(`/delete-task/${taskToDelete}`);
             const data = await axiosSecure.get(`/my-posted-tasks/${user?.email}`);
             setTasks(data.data);
             toast.success("Task deleted successfully!");
         } catch (error) {
             console.error(error);
             toast.error("Failed to delete task.");
+        } finally {
+            setTaskToDelete(null);
         }
     };
 
@@ -133,7 +137,7 @@ const MyPostedTask = () => {
                                                                 Edit
                                                             </Link>
                                                             <button
-                                                                onClick={() => handleDelete(task._id)}
+                                                                onClick={() => setTaskToDelete(task._id)}
                                                                 type='button'
                                                                 className='inline-flex min-w-[80px] items-center justify-center rounded-full border border-red-500 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100 dark:border-rose-500 dark:bg-rose-500/10 dark:text-rose-200'
                                                             >
@@ -151,6 +155,14 @@ const MyPostedTask = () => {
                     </div>
                 </div>
             )}
+            <ConfirmDialog
+                open={Boolean(taskToDelete)}
+                title='Delete this volunteer post?'
+                message='This permanently removes the post and cannot be undone.'
+                confirmLabel='Delete post'
+                onCancel={() => setTaskToDelete(null)}
+                onConfirm={handleDelete}
+            />
         </section>
     )
 };

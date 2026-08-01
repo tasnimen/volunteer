@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const VolunteerCard = ({ volunteer }) => {
 
 
-    const { title, category, deadline, thumbnail,
+    const { postTitle: title, category, deadline, thumbnailImage: thumbnail,
         location, _id
     } = volunteer;
     const badgeMap = {
@@ -25,7 +25,7 @@ const VolunteerCard = ({ volunteer }) => {
         : "";
 
     return (
-        <article className="theme-surface w-full overflow-hidden rounded-xl border transform transition hover:-translate-y-1 hover:shadow-xl">
+        <article className="theme-surface flex h-full w-full flex-col overflow-hidden rounded-xl border transform transition hover:-translate-y-1 hover:shadow-xl">
             <div className="h-44 bg-gray-100 overflow-hidden dark:bg-slate-800">
                 <img
                     src={thumbnail}
@@ -34,7 +34,7 @@ const VolunteerCard = ({ volunteer }) => {
                 />
             </div>
 
-            <div className="p-5">
+            <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
                     <span className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${badgeClass}`}>
                         {category}
@@ -55,15 +55,17 @@ const VolunteerCard = ({ volunteer }) => {
                     </div>
                 </div>
 
+                <div className="mt-auto pt-5">
                 <Link
 
 
                     to={`/volunteer/${_id}`}
 
-                    className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-200 text-emerald-700 py-2 text-sm hover:bg-emerald-50 dark:border-emerald-500/30 dark:text-emerald-300 dark:hover:bg-emerald-500/10"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-200 px-2 py-2 text-sm text-emerald-700 hover:bg-emerald-50 dark:border-emerald-500/30 dark:text-emerald-300 dark:hover:bg-emerald-500/10"
                 >
                     View Details
                 </Link>
+                </div>
             </div>
         </article>
     );

@@ -88,6 +88,7 @@ const UpdateTask = () => {
                                     placeholder='Enter image URL'
                                     className={fieldClass}
                                     defaultValue={thumbnailImage}
+                                    required
                                 />
                             </div>
 
@@ -100,6 +101,7 @@ const UpdateTask = () => {
                                     className={fieldClass}
                                     defaultValue={
                                         postTitle}
+                                    required
                                 />
                             </div>
 
@@ -111,6 +113,7 @@ const UpdateTask = () => {
                                     rows={4}
                                     className={`${fieldClass} h-24 resize-none py-3`}
                                     defaultValue={description}
+                                    required
                                 />
                             </div>
 
@@ -148,6 +151,7 @@ const UpdateTask = () => {
                                         placeholder='Enter location'
                                         className={fieldClass}
                                         defaultValue={location}
+                                        required
                                     />
                                 </div>
 
@@ -162,6 +166,18 @@ const UpdateTask = () => {
                                         min='1'
                                         className={fieldClass}
                                         defaultValue={volunteersNeeded}
+                                        required
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className={labelClass}>Organizer Name</label>
+                                    <input
+                                        type='text'
+                                        name='organizerName'
+                                        className={mutedFieldClass}
+                                        defaultValue={user?.displayName || 'Anonymous'}
+                                        readOnly
                                     />
                                 </div>
 

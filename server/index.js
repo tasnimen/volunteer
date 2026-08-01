@@ -7,6 +7,8 @@ const port = process.env.PORT || 5000;
 const app = express();
 const jwtSecret = process.env.JWT_SECRET;
 
+const escapeRegex = (value = '') => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 if (!jwtSecret) {
     throw new Error('JWT_SECRET must be set in the server environment.');
 }
@@ -175,13 +177,16 @@ async function run() {
 
         app.get('/volunteer-posts', async (req, res) => {
             const search = req.query.search || '';
-            const query = search ? { postTitle: { $regex: search, $options: 'i' } } : {};
+            const query = search ? { postTitle: { $regex: escapeRegex(search), $options: 'i' } } : {};
+            if (req.query.upcoming === 'true') {
+                query.deadline = { $gte: new Date().toISOString().slice(0, 10) };
+            }
+            const limit = Number.parseInt(req.query.limit, 10);
 
             try {
-                // Sort by deadline so the nearest opportunities appear first. We intentionally
-                // keep existing posts visible as well; otherwise older demo data makes the
-                // Home "Need Volunteers" section look empty.
-                const result = await volunteerPostCollection.find(query).sort({ deadline: 1 }).toArray();
+                let cursor = volunteerPostCollection.find(query).sort({ deadline: 1 });
+                if (Number.isInteger(limit) && limit > 0) cursor = cursor.limit(limit);
+                const result = await cursor.toArray();
                 res.send(result);
             } catch (error) {
                 console.error(error);

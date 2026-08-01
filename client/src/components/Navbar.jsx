@@ -28,8 +28,9 @@ const Navbar = () => {
         <div className='sticky top-0 z-40 mx-auto border-b px-4 py-2 shadow-sm backdrop-blur md:px-6 theme-surface'>
             <div className='container relative mx-auto flex items-center justify-between gap-3'>
                 <div className='flex-none'>
-                    <Link to='/' className='flex h-12 w-12 items-center justify-center rounded-xl sm:h-14 sm:w-14 md:h-16 md:w-16'>
-                        <img src={logo} alt="VolunteerLink Logo" className='h-full w-full object-contain' />
+                    <Link to='/' className='flex items-center gap-2 rounded-xl py-1'>
+                        <img src={logo} alt="VolunteerLink Logo" className='h-9 w-9 object-contain sm:h-10 sm:w-10' />
+                        <span className='hidden text-base font-bold tracking-tight text-emerald-800 sm:inline dark:text-emerald-300'>VolunteerLink</span>
                     </Link>
                 </div>
 
@@ -98,6 +99,7 @@ const Navbar = () => {
                         <div className='dropdown dropdown-end'>
                             <button
                                 tabIndex={0}
+                                title={userName}
                                 className='animated-profile-border group flex max-w-56 items-center gap-3 rounded-full bg-white px-2.5 py-2 shadow-sm transition hover:bg-emerald-50 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-100 dark:bg-slate-950 dark:hover:bg-slate-900 dark:focus:ring-emerald-500/20'
                             >
                                 <div className='h-10 w-10 overflow-hidden rounded-full ring-2 ring-emerald-100 transition group-hover:ring-emerald-300 dark:ring-slate-700 dark:group-hover:ring-emerald-500/50'>
@@ -113,7 +115,7 @@ const Navbar = () => {
                                         {userName}
                                     </span>
                                     <span className='block text-xs leading-4 text-slate-500 dark:text-slate-400'>
-                                        Profile
+                                        My Profile
                                     </span>
                                 </span>
                                 <svg
@@ -147,7 +149,7 @@ const Navbar = () => {
                                 </li>
                                 <li>
                                     <Link to='/my-posted-tasks' className='rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-slate-900 dark:hover:text-emerald-300'>
-                                        My Posted Tasks
+                                        Manage My Posts
                                     </Link>
                                 </li>
                                 <li>
@@ -157,7 +159,7 @@ const Navbar = () => {
                                 </li>
                                 <li>
                                     <Link to='/add-posted-tasks' className='rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-slate-900 dark:hover:text-emerald-300'>
-                                        Add Volunteer Task
+                                        Add Volunteer Post
                                     </Link>
                                 </li>
                                 <li>

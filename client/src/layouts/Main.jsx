@@ -18,7 +18,10 @@ const Main = () => {
             '/for-volunteer-requests': 'Volunteer Requests',
         };
 
-        const title = routeTitles[location.pathname] || 'Volunteer Link';
+        const title = routeTitles[location.pathname]
+            || (location.pathname.startsWith('/volunteer/') ? 'Volunteer Details'
+                : location.pathname.startsWith('/update-task/') ? 'Update Volunteer Post'
+                    : 'Volunteer Link');
         document.title = `${title} | Volunteer Link`;
     }, [location.pathname]);
 

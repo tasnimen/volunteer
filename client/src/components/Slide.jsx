@@ -12,39 +12,35 @@ const Slide = ({
     secondaryLink = '/about',
 }) => {
     return (
-        <div className='relative w-full overflow-hidden rounded-4xl min-h-105 md:min-h-130 bg-slate-950'>
+        <div className='relative w-full overflow-hidden rounded-2xl border border-emerald-100 bg-[#edf8ef] shadow-[0_12px_30px_rgba(15,102,58,0.10)]'>
             <div
-                className='h-105 w-full bg-center bg-cover sm:h-115 md:h-130'
+                className='h-[360px] w-full bg-center bg-cover sm:h-[410px] lg:h-[460px]'
                 style={{
                     backgroundImage: `url("${image}")`,
                 }}
             />
-            <div className='absolute inset-0 bg-linear-to-r from-white/90 via-white/20  to-slate-950/40' />
+            <div className='absolute inset-0 bg-linear-to-r from-[#f8fcf7]/98 via-[#eef8ef]/78 to-emerald-950/10' />
 
             <div className='absolute inset-0 flex items-center'>
-                <div className='w-full max-w-2xl px-5 py-8 sm:px-8 sm:py-10 md:px-12 lg:px-16'>
-                    {/* Content with subtle shadow backdrop */}
-                    <div className='rounded-2xl bg-white/15 dark:bg-slate-950/65 backdrop-blur-sm p-6 sm:p-8 shadow-2xl shadow-black/30'>
-                        <p className='text-xs font-bold uppercase tracking-[0.35em] text-emerald-700 sm:text-sm'>
-                            {heading}
-                        </p>
-                        <h1 className='mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl md:text-5xl lg:text-6xl'>
-                            <span className='block text-emerald-700'>{highlighted}.</span>
-                            <span className='block text-slate-800 dark:text-slate-200'>{title}</span>
+                <div className='w-full max-w-xl px-7 py-10 sm:px-10 lg:px-12'>
+                    <div>
+                        <h1 className='text-3xl font-extrabold leading-[1.16] tracking-tight text-slate-950 sm:text-4xl lg:text-[2.7rem]'>
+                            {heading}{' '}<span className='text-emerald-700'>{highlighted}</span>
+                            <span className='block'>{title}</span>
                         </h1>
-                        <p className='mt-4 max-w-xl text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base sm:leading-8'>
+                        <p className='mt-4 max-w-sm text-sm leading-6 text-slate-700 sm:text-[0.95rem]'>
                             {description}
                         </p>
-                        <div className='mt-6 flex flex-col gap-3 sm:flex-row sm:items-center'>
+                        <div className='mt-5 flex flex-wrap gap-3'>
                             <Link
                                 to={primaryLink}
-                                className='inline-flex w-full items-center justify-center rounded-lg bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-700/40 transition hover:bg-emerald-800 hover:shadow-xl sm:w-auto'
+                                className='inline-flex items-center justify-center rounded-md bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-800'
                             >
                                 {primaryText}
                             </Link>
                             <Link
                                 to={secondaryLink}
-                                className='inline-flex w-full items-center justify-center rounded-lg border-2 border-slate-400 dark:border-slate-600 bg-white/30 dark:bg-slate-950/70 px-6 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 transition hover:bg-white/50 dark:hover:bg-slate-800 sm:w-auto'
+                                className='inline-flex items-center justify-center rounded-md border border-emerald-700 bg-white/75 px-5 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-white'
                             >
                                 {secondaryText}
                             </Link>

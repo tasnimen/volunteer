@@ -54,18 +54,18 @@ const Register = () => {
     };
     if (user || loading) return;
     return (
-        <div className='min-h-[calc(100vh-5rem)] bg-linear-to-br from-slate-50 via-slate-100 to-slate-200 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex items-center justify-center py-12 px-4'>
-            <div className='relative w-full max-w-6xl overflow-hidden rounded-4xl border border-slate-200/70 bg-white/95 shadow-[0_35px_80px_rgba(15,23,42,0.12)] backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-950/95 dark:shadow-[0_35px_80px_rgba(0,0,0,0.35)]'>
+        <div className='flex min-h-[calc(100vh-5rem)] items-center justify-center bg-[#f4f8f5] px-4 py-12 dark:bg-slate-950'>
+            <div className='reference-card relative w-full max-w-md overflow-hidden dark:border-slate-700 dark:bg-slate-950'>
                 <div className='pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl dark:bg-emerald-500/20'></div>
                 <div className='pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl dark:bg-cyan-500/15'></div>
 
-                <div className='relative grid gap-6 lg:grid-cols-[1fr_0.95fr]'>
-                    <div className='p-8 sm:p-10 lg:p-12'>
-                        <div className='mb-8 space-y-4'>
-                            <span className='inline-flex rounded-full bg-emerald-100 px-4 py-1 text-xs font-semibold uppercase tracking-[0.4em] text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'>Volunteer Portal</span>
+                <div className='relative'>
+                    <div className='p-7 sm:p-9'>
+                        <div className='mb-7 space-y-3 text-center'>
+                            <span className='inline-flex rounded-full bg-emerald-100 px-4 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'>Join VolunteerLink</span>
                             <div className='space-y-3'>
-                                <h1 className='text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-5xl'>Sign Up to your account</h1>
-                                <p className='max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-300'>Access your volunteer dashboard, track opportunities, and connect with impact-driven causes in one place.</p>
+                                <h1 className='text-2xl font-bold tracking-tight text-slate-950 dark:text-white'>Create an account</h1>
+                                <p className='text-sm text-slate-600 dark:text-slate-300'>Join our community of volunteers.</p>
                             </div>
                         </div>
 
@@ -79,7 +79,7 @@ const Register = () => {
                                     name='name'
                                     placeholder='John Doe'
                                     required
-                                    className='w-full rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-emerald-500/20'
+                                    className='reference-input w-full px-4 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
                                 />
                             </div>
                             <div className='space-y-2'>
@@ -92,7 +92,7 @@ const Register = () => {
 
                                     placeholder='you@example.com'
                                     required
-                                    className='w-full rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-emerald-500/20'
+                                    className='reference-input w-full px-4 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
                                 />
                             </div>
                             <div className='space-y-2'>
@@ -103,7 +103,7 @@ const Register = () => {
                                     name='photoUrl'
                                     placeholder='https://example.com/photo.jpg'
 
-                                    className='w-full rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-emerald-500/20'
+                                    className='reference-input w-full px-4 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
                                 />
                             </div>
 
@@ -118,7 +118,7 @@ const Register = () => {
                                         name='password'
                                         placeholder='Enter your password'
                                         required
-                                        className='w-full rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4 pr-20 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-emerald-500/20'
+                                        className='reference-input w-full px-4 py-3 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
                                     />
                                     {/* <button
                                         type='button'
@@ -132,7 +132,7 @@ const Register = () => {
 
                             <button
                                 type='submit'
-                                className='inline-flex w-full items-center justify-center rounded-3xl bg-emerald-700 px-8 py-4 text-sm font-semibold text-white shadow-xl shadow-emerald-700/25 transition hover:bg-emerald-800'
+                                className='inline-flex w-full items-center justify-center rounded-md bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800'
                             >
                                 Continue
                             </button>
@@ -147,7 +147,7 @@ const Register = () => {
                         <button
                             onClick={handleGoogleSignIn}
                             type='button'
-                            className='mt-6 flex w-full items-center justify-center gap-3 rounded-3xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
+                            className='mt-5 flex w-full items-center justify-center gap-3 rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-emerald-300 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
                         >
                             <span className='flex h-5 w-5 items-center justify-center rounded-full bg-white shadow-inner dark:bg-slate-800'>
                                 <svg viewBox='0 0 24 24' className='h-4 w-4' xmlns='http://www.w3.org/2000/svg'>
@@ -162,7 +162,7 @@ const Register = () => {
                         </div>
                     </div>
 
-                    <div className='relative hidden overflow-hidden rounded-4xl bg-linear-to-br from-emerald-700 via-slate-800 to-cyan-600 p-10 text-white shadow-2xl shadow-emerald-700/25 lg:block'>
+                    <div className='relative hidden overflow-hidden rounded-4xl bg-linear-to-br from-emerald-700 via-slate-800 to-cyan-600 p-10 text-white shadow-2xl shadow-emerald-700/25'>
                         <div className='absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.16),transparent_42%)]' />
                         <div className='relative h-full'>
                             <div className='mb-8'>

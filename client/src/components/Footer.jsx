@@ -1,4 +1,6 @@
 
+import { Link } from 'react-router-dom';
+
 const Footer = () => {
 
     return (
@@ -29,27 +31,25 @@ const Footer = () => {
 
                         <ul className="space-y-2 text-sm text-white/80">
                             <li>
-                                <a href="#" className="hover:text-white transition">
+                                <Link to="/" className="hover:text-white transition">
                                     Home
-                                </a>
+                                </Link>
                             </li>
 
                             <li>
-                                <a href="#" className="hover:text-white transition">
+                                <Link to="/need-volunteer" className="hover:text-white transition">
                                     Need Volunteer
-                                </a>
+                                </Link>
                             </li>
 
                             <li>
-                                <a href="#" className="hover:text-white transition">
+                                <Link to="/add-posted-tasks" className="hover:text-white transition">
                                     Add Volunteer Post
-                                </a>
+                                </Link>
                             </li>
 
                             <li>
-                                <a href="#" className="hover:text-white transition">
-                                    About Us
-                                </a>
+                                <a href="mailto:info@volunteerlink.com" className="hover:text-white transition">Contact Us</a>
                             </li>
                         </ul>
                     </div>
@@ -61,27 +61,19 @@ const Footer = () => {
 
                         <ul className="space-y-2 text-sm text-white/80">
                             <li>
-                                <a href="#" className="hover:text-white transition">
-                                    FAQ
-                                </a>
+                                <a href="mailto:info@volunteerlink.com?subject=VolunteerLink%20support" className="hover:text-white transition">Support email</a>
                             </li>
 
                             <li>
-                                <a href="#" className="hover:text-white transition">
-                                    Contact Us
-                                </a>
+                                <a href="tel:+8801236016901" className="hover:text-white transition">Call support</a>
                             </li>
 
                             <li>
-                                <a href="#" className="hover:text-white transition">
-                                    Privacy Policy
-                                </a>
+                                <Link to="/" className="hover:text-white transition">Volunteer opportunities</Link>
                             </li>
 
                             <li>
-                                <a href="#" className="hover:text-white transition">
-                                    Terms & Conditions
-                                </a>
+                                <Link to="/register" className="hover:text-white transition">Create an account</Link>
                             </li>
                         </ul>
                     </div>
@@ -130,28 +122,36 @@ const Footer = () => {
                             <div className="flex items-center gap-3 pt-2">
 
                                 <a
-                                    href="#"
+                                    href="https://www.facebook.com/"
+                                    target="_blank"
+                                    rel="noreferrer"
                                     className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition"
                                 >
                                     <span className="text-xl">f</span>
                                 </a>
 
                                 <a
-                                    href="#"
+                                    href="https://x.com/"
+                                    target="_blank"
+                                    rel="noreferrer"
                                     className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition"
                                 >
                                     <span className="text-xl">t</span>
                                 </a>
 
                                 <a
-                                    href="#"
+                                    href="https://www.instagram.com/"
+                                    target="_blank"
+                                    rel="noreferrer"
                                     className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition"
                                 >
                                     <span className="text-xl">i</span>
                                 </a>
 
                                 <a
-                                    href="#"
+                                    href="https://www.linkedin.com/"
+                                    target="_blank"
+                                    rel="noreferrer"
                                     className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition"
                                 >
                                     <span className="text-xl">in</span>
