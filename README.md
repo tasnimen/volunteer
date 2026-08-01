@@ -10,7 +10,6 @@ Volunteer Link is a polished volunteer management platform where users can publi
 - Secure authentication with Firebase and JWT-backed protected API routes
 
 ## Live Site
-- Client: https://volunteer-link.netlify.app/
 - Server: https://volunteer-link-server.vercel.app/
 
 ## Tech Stack
