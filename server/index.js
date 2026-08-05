@@ -325,6 +325,12 @@ run().catch(console.dir);
 app.get('/', (req, res) => {
     res.send('Hello World!');
 });
-app.listen(port, () => {
-    console.log(`Server is running on port: ${port}`);
-});
+// Vercel imports the Express app as a serverless function. Start a local
+// listener only when this file is run directly with `node index.js`.
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log(`Server is running on port: ${port}`);
+    });
+}
+
+module.exports = app;
