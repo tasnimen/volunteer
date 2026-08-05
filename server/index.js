@@ -14,12 +14,21 @@ if (!jwtSecret) {
 }
 
 // Middleware
+const allowedOrigins = [
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'https://volunteer-link-dc41c.web.app',
+    'https://volunteer-link-dc41c.firebaseapp.com',
+    process.env.CLIENT_URL,
+].filter(Boolean);
+
 const corsOptions = {
-    origin: [
-        'http://localhost:5173',
-        'http://localhost:5174',
-        process.env.CLIENT_URL,
-    ].filter(Boolean),
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error('Origin is not allowed by CORS'));
+    },
     credentials: true,
     optionsSuccessStatus: 200,
 
